@@ -887,6 +887,92 @@
         }
 
         /* =========================================
+           EXTRA CHAPTER: MOMENTS & HEARTBEAT PULSE
+           ========================================= */
+        .moments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+            gap: 18px;
+        }
+
+        .moment-card {
+            background: linear-gradient(155deg, rgba(18, 42, 31, 0.72), rgba(40, 16, 26, 0.62));
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(251, 113, 133, 0.28);
+            border-radius: 22px;
+            padding: 24px 22px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .moment-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(251, 113, 133, 0.6);
+        }
+
+        .moment-emoji {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        .moment-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.42rem;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .moment-card p {
+            font-size: 0.9rem;
+            color: #e2e8f0;
+            font-weight: 300;
+        }
+
+        .heartbeat-sanctuary {
+            max-width: 660px;
+            margin: 54px auto 0;
+            text-align: center;
+            padding: 34px 24px;
+            border-radius: 28px;
+            background: radial-gradient(circle at center, rgba(225, 29, 72, 0.18), rgba(15, 34, 26, 0.72));
+            border: 1px solid rgba(251, 113, 133, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .heartbeat-btn {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 228, 230, 0.6);
+            background: radial-gradient(circle at 35% 30%, #fb7185, #e11d48 60%, #9f1239 100%);
+            color: #fff;
+            font-size: 2.3rem;
+            cursor: pointer;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 32px rgba(225, 29, 72, 0.55);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+        }
+
+        .heartbeat-btn:active, .heartbeat-btn.pulsing {
+            transform: scale(1.16);
+            box-shadow: 0 0 55px rgba(251, 113, 133, 0.95);
+        }
+
+        .heartbeat-whisper {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.45rem;
+            color: #fff1f2;
+            min-height: 42px;
+            transition: opacity 0.2s ease;
+        }
+
+        /* =========================================
            CHAPTER 5: INTERACTIVE RED ROSE BOUQUET
            ========================================= */
         .rose-garden-box {
@@ -1044,9 +1130,9 @@
          ========================================= -->
     <div class="lock-gate" id="lockGate">
         <div class="lock-card">
-            <div class="lock-floral-crest">🌹🌿🌸</div>
-            <h1>Gizli Çiçek Bahçesi</h1>
-            <p>Bu huzurlu bahçe yalnızca kalbinin sahibine özeldir.</p>
+            <div class="lock-floral-crest">🌹🌸🌿</div>
+            <h1>A ♥ S</h1>
+            <p>Bu huzurlu dünya yalnızca kalbinin sahibine özeldir.</p>
 
             <form id="gateForm" autocomplete="off">
                 <div class="gate-field">
@@ -1092,7 +1178,7 @@
                 Kalbimdeki En Huzurlu Bahçe <em>Sensin, Su</em>
             </h1>
             <p class="hero-sub">
-                Yemyeşil bir ormanın sabah huzuru, daldaki kuşların neşesi ve kırmızı güllerin zarafeti... Sana baktığımda içime dolan tüm güzellikleri bu küçük dünyaya sakladım.
+                Sen benim bu hayattaki en güzel duam, kalbimin en sakin kıyısı ve ömrümün geri kalanında uyanmak istediğim tek sabahımsın... Gözlerinin içine her baktığımda, bütün geleceğimi ve huzurumu sende buluyorum.
             </p>
 
             <div class="vow-frame">
@@ -1133,13 +1219,13 @@
                 <div class="sec-head">
                     <div class="sec-kicker">Kalbimden Satırlar</div>
                     <h2 class="sec-title">Sana Özel Mühürlü Mektup</h2>
-                    <p class="sec-desc">Zarfın üzerindeki kırmızı mühre dokunduğunda mektubun açılır; sağ köşesindeki gizli cepte ise sadece senin açabileceğin bir anımız saklı.</p>
+                    <p class="sec-desc">Yalnızca senin dokunuşunla açılan satırlar ve kalbimin en kıymetli hatırası...</p>
                 </div>
 
                 <div class="envelope-stage">
                     <!-- Sealed State -->
                     <div class="sealed-envelope-card" id="sealedEnvelope" onclick="mektubuAc()">
-                        <div class="wax-seal-btn">S ♥ A</div>
+                        <div class="wax-seal-btn">A ♥ S</div>
                         <div class="sealed-title">Su İçin Yazıldı</div>
                         <div class="sealed-sub">💌 Mühre dokunarak mektubu açabilirsin</div>
                     </div>
@@ -1164,7 +1250,7 @@
                                     Polonya'da eğitim alma, sağlık alanında ilerleyip insanlara şifa veren merhametli bir hemşire olma hayalin beni her düşündüğümde gururlandırıyor. O şefkatli kalbinin dokunduğu her insana umut olacağına tüm kalbimle inanıyorum ve bu yolda her zaman en büyük destekçin olacağıma söz veriyorum.
                                 </p>
                                 <p>
-                                    Unutma sevgilim; <strong>nasıl olursan ol, her halinde; iyi gününde, kötü gününde yanındayım.</strong> Yıllar geçip o güzel gün geldiğinde, mutlu bir eş ve mutlu bir hayatla kendi sıcak yuvamızda uyanacağımız sabahları iple çekiyorum.
+                                    Unutma sevgilim; <strong>nasıl olursan ol, her halinde; iyi gününde, kötü gününde yanındayım.</strong> Yıllar geçip o güzel gün geldiğinde, mutlu bir eş ve mutlu bir hayatla kendi sıcak yuvamızda uyanacağımız sabahları; ve bir gün senin o şefkat dolu kalbinle dünyanın en güzel annesi olacağın, minik bebeğimizi kucağımıza alacağımız o mucize günleri tüm kalbimle bekliyorum.
                                 </p>
                                 <div class="letter-signature">Seni Her Şeyden Çok Seven, Arda ♥</div>
                             </div>
@@ -1172,11 +1258,11 @@
                             <!-- Right-Side Tucked Photo Pocket (Hidden until clicked!) -->
                             <aside class="secret-pocket-zone">
                                 <div class="pocket-closed-view" id="pocketClosed">
-                                    <div class="pocket-rose-emblem">🌹📎</div>
-                                    <h4>Sağ Köşedeki Saklı Anı</h4>
-                                    <p>Fotoğrafın sürekli açıkta durmaz; yalnızca sen görmek istediğinde zarfın bu köşesinden çıkar.</p>
+                                    <div class="pocket-rose-emblem">🌹✨</div>
+                                    <h4>Kalbimdeki En Güzel An</h4>
+                                    <p>Mektubun sağ köşesinde saklı hatıramız</p>
                                     <button type="button" class="reveal-photo-btn" onclick="fotografiGosterGizle(true)">
-                                        🌸 Saklı Fotoğrafı Göster
+                                        🌸 Fotoğrafı Aç
                                     </button>
                                 </div>
 
@@ -1187,7 +1273,7 @@
                                         <div class="polaroid-note">Gülüşüyle dünyamı aydınlatan kadın ♥</div>
                                     </div>
                                     <button type="button" class="hide-photo-btn" onclick="fotografiGosterGizle(false)">
-                                        🙈 Fotoğrafı Tekrar Cebe Sakla
+                                        ✉️ Zarfa Geri Sakla
                                     </button>
                                 </div>
                             </aside>
@@ -1257,6 +1343,59 @@
                         <span class="timeline-tag">4 – 6 Yıl Sonra ♥</span>
                         <h3>Evliliğimiz: “Mutlu Eş, Mutlu Hayat”</h3>
                         <p>Hayatlarımızı sonsuza dek birleştirdiğimiz, pencerelerinden kuş sesleri ve huzur eksik olmayan, sevgiyle kurduğumuz kendi sıcak yuvamız.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-dot"></span>
+                        <span class="timeline-tag">Evliliğimizin En Tatlı Mucizesi ♥</span>
+                        <h3>Anne Olduğun O Gün &amp; Minik Bebeğimiz</h3>
+                        <p>Senin en çok istediğin o güzel hayalin gerçeğe dönüştüğü, minik bebeğimizi kucağımıza aldığımız eşsiz gün... O şefkat dolu kalbinle dünyanın en sevgi dolu, en harika annesi olacağını şimdiden gözlerindeki ışıktan biliyorum. Üç kişilik sıcacık ailemizle evimizin neşeyle dolacağı yıllar...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXTRA CHAPTER: MOMENTS WE WILL LIVE TOGETHER & HEARTBEAT -->
+        <section class="garden-section">
+            <div class="container">
+                <div class="sec-head">
+                    <div class="sec-kicker">İkimizin Hayalleri</div>
+                    <h2 class="sec-title">Seninle Yaşamak İçin Sabırsızlandığım Anlar</h2>
+                    <p class="sec-desc">Gözlerimi kapattığımda bizi içinde gördüğüm o sıcacık kareler...</p>
+                </div>
+
+                <div class="moments-grid">
+                    <div class="moment-card">
+                        <span class="moment-emoji">☕</span>
+                        <h4>Polonya Sabahlarımız</h4>
+                        <p>Serin bir Polonya sabahında sen derslerine hazırlanırken ellerimle yaptığım sıcak kahveyi masana bırakıp alnından öpmek.</p>
+                    </div>
+
+                    <div class="moment-card">
+                        <span class="moment-emoji">🩺</span>
+                        <h4>İlk Forma Gururun</h4>
+                        <p>Sağlık ve hemşirelik yolculuğunda beyaz formanı ilk giydiğin an karşına geçip gururla gülümseyerek o anı ölümsüzleştirmek.</p>
+                    </div>
+
+                    <div class="moment-card">
+                        <span class="moment-emoji">🏡</span>
+                        <h4>Kendi Evimizin Huzuru</h4>
+                        <p>Evlendiğimizde kendi evimizin koltuğunda başını omzuma yaslayıp dışarıdaki yağmuru dinleyerek huzurla dinlenmek.</p>
+                    </div>
+
+                    <div class="moment-card">
+                        <span class="moment-emoji">👶</span>
+                        <h4>İlk “Anne” Sesi</h4>
+                        <p>Minik bebeğimizin sana ilk kez “Anne” dediği o mucize anda gözlerindeki mutluluk yaşlarını sevgiyle silmek.</p>
+                    </div>
+                </div>
+
+                <div class="heartbeat-sanctuary">
+                    <div class="sec-kicker" style="margin-bottom:8px;">Kalbimin Ritmi</div>
+                    <button type="button" class="heartbeat-btn" id="heartbeatBtn" onclick="kalpAtisiDokun()">♥</button>
+                    <div style="font-size:0.82rem; color:#fda4af; margin-bottom:12px;">Elini kalbimin üzerine koymak için dokun</div>
+                    <div class="heartbeat-whisper" id="heartbeatWhisper">
+                        “Seninle geçen her saniye, kalbimin en huzurlu atışı Su ♥”
                     </div>
                 </div>
             </div>
@@ -1444,9 +1583,33 @@
             "“Sana olan güvenim gökyüzü kadar sonsuz, sevgim bu ormanın kökleri kadar derin.”",
             "“Polonya'da tıp ve hemşirelik hayaline yürürken en büyük destekçin daima benim.”",
             "“Şifa dolu kalbinle dokunacağın her hayat gibi, benim hayatımı da güzelleştiriyorsun.”",
-            "“4 - 6 yıl sonra kendi sıcak yuvamızın kapısını birlikte açacağımız günlerin hayaliyle...”",
-            "“Mutlu eş, mutlu hayat getirir; benim en güzel yarınım ve huzurum sensin Su ♥”"
+            "“4 - 6 yıl sonra evlenip kendi sıcak yuvamızın kapısını birlikte açacağımız günlerin hayaliyle...”",
+            "“Bir gün bebeğimizi kucağımıza aldığımızda dünyanın en şefkatli, en güzel annesi sen olacaksın Su ♥”"
         ];
+
+        const KALP_FISILTILARI = [
+            "“Seninle geçen her saniye, kalbimin en huzurlu atışı Su ♥”",
+            "“Gelecekteki eşim, bebeğimizin en merhametli annesi, ömrümün baharı...”",
+            "“Nasıl olursan ol, her halinde; iyi gününde, kötü gününde yanındayım.”",
+            "“Mutlu eş, mutlu hayat getirir; benim bütün mutluluğum sensin.”",
+            "“Gözlerinin içine her baktığımda evimi ve yarınlarımı görüyorum ♥”"
+        ];
+        let fisiltiSirasi = 0;
+
+        function kalpAtisiDokun() {
+            const btn = document.getElementById('heartbeatBtn');
+            const w = document.getElementById('heartbeatWhisper');
+            btn.classList.add('pulsing');
+            setTimeout(() => btn.classList.remove('pulsing'), 320);
+
+            fisiltiSirasi = (fisiltiSirasi + 1) % KALP_FISILTILARI.length;
+            w.style.opacity = '0';
+            setTimeout(() => {
+                w.innerText = KALP_FISILTILARI[fisiltiSirasi];
+                w.style.opacity = '1';
+            }, 150);
+            kalpYagmuruBaslat(22);
+        }
 
         function gulNotuAc(indeks, btnEl) {
             document.querySelectorAll('.rose-pick-btn').forEach(b => b.classList.remove('bloomed'));
