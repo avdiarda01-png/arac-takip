@@ -1588,6 +1588,184 @@
         .ping-row:last-child { border-bottom: none; }
 
         /* =========================================
+           BOTTOM-LEFT FLORAL BUTTON & SECRET LOGIN MODAL
+           ========================================= */
+        .floral-secret-fab {
+            position: fixed;
+            left: 24px;
+            bottom: 24px;
+            z-index: 1200;
+            background: linear-gradient(135deg, #be123c 0%, #e11d48 50%, #fb7185 100%);
+            color: #fff1f2;
+            border: 1.5px solid rgba(255, 228, 230, 0.45);
+            border-radius: 999px;
+            padding: 12px 18px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow:
+                0 12px 28px rgba(0, 0, 0, 0.55),
+                0 0 24px rgba(225, 29, 72, 0.45);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .floral-secret-fab:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow:
+                0 16px 34px rgba(0, 0, 0, 0.7),
+                0 0 34px rgba(251, 113, 133, 0.7);
+        }
+
+        .floral-secret-fab .flower- cluster {
+            font-size: 1.15rem;
+        }
+
+        .floral-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 10, 14, 0.78);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1450;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .floral-modal-backdrop.open {
+            display: flex;
+        }
+
+        .floral-modal-card {
+            width: 100%;
+            max-width: 400px;
+            background: linear-gradient(160deg, rgba(22, 40, 31, 0.96), rgba(34, 15, 24, 0.96));
+            border: 1.5px solid rgba(251, 113, 133, 0.42);
+            border-radius: 26px;
+            padding: 32px 26px 28px;
+            position: relative;
+            text-align: center;
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, 0.75),
+                0 0 40px rgba(225, 29, 72, 0.25);
+            animation: sectionEnter 0.35s ease;
+        }
+
+        .floral-modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffe4e6;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .floral-modal-crest {
+            font-size: 2.3rem;
+            margin-bottom: 8px;
+            filter: drop-shadow(0 4px 12px rgba(225, 29, 72, 0.45));
+        }
+
+        .floral-modal-card h3 {
+            font-size: 1.35rem;
+            color: #fff1f2;
+            margin-bottom: 6px;
+        }
+
+        .floral-modal-card p {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            margin-bottom: 22px;
+        }
+
+        .floral-input-group {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        .floral-input-group label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #fda4af;
+            margin-bottom: 6px;
+        }
+
+        .floral-input-wrap {
+            position: relative;
+        }
+
+        .floral-input {
+            width: 100%;
+            padding: 13px 40px 13px 14px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(251, 113, 133, 0.32);
+            background: rgba(8, 16, 13, 0.82);
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .floral-input:focus {
+            border-color: #fb7185;
+            box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.18);
+        }
+
+        .floral-eye-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #fda4af;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .floral-login-btn {
+            width: 100%;
+            margin-top: 6px;
+            padding: 14px;
+            border: none;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #e11d48, #be123c);
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(225, 29, 72, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .floral-login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(225, 29, 72, 0.6);
+        }
+
+        .floral-error-msg {
+            display: none;
+            margin-top: 12px;
+            padding: 9px 12px;
+            border-radius: 10px;
+            background: rgba(225, 29, 72, 0.15);
+            border: 1px solid rgba(251, 113, 133, 0.35);
+            color: #fecdd3;
+            font-size: 0.82rem;
+        }
+
+        /* =========================================
            MOBILE BOTTOM NAVIGATION BAR
            ========================================= */
         .mobile-bottom-nav {
@@ -1649,6 +1827,13 @@
                 bottom: calc(var(--mobile-bar-height) + 14px);
                 padding: 11px 16px;
                 font-size: 0.76rem;
+            }
+
+            .floral-secret-fab {
+                left: 16px;
+                bottom: calc(var(--mobile-bar-height) + 14px);
+                padding: 10px 14px;
+                font-size: 0.78rem;
             }
 
             .hero-metrics { grid-template-columns: 1fr; }
@@ -2220,6 +2405,43 @@
     </footer>
 
     <!-- ==========================================
+         BOTTOM-LEFT FLORAL BUTTON & PASSWORD MODAL
+         ========================================== -->
+    <button type="button" class="floral-secret-fab" onclick="cicekliGirisAcKapat(true)" aria-label="Çiçekli Özel Giriş">
+        <span>🌸🌹</span>
+        <span>Özel Bahçe</span>
+    </button>
+
+    <div class="floral-modal-backdrop" id="floralModalBackdrop" onclick="if(event.target===this) cicekliGirisAcKapat(false)">
+        <div class="floral-modal-card">
+            <button type="button" class="floral-modal-close" onclick="cicekliGirisAcKapat(false)" aria-label="Kapat">✕</button>
+            <div class="floral-modal-crest">🌸🌹🌿</div>
+            <h3>Özel Bahçe Girişi</h3>
+            <p>Devam etmek için kullanıcı adı ve şifreyi girin.</p>
+
+            <form id="floralLoginForm" autocomplete="off">
+                <div class="floral-input-group">
+                    <label for="cicekliKullanici">Kullanıcı Adı</label>
+                    <div class="floral-input-wrap">
+                        <input type="text" id="cicekliKullanici" class="floral-input" value="" placeholder="Kullanıcı adını yazın..." autocomplete="off" required>
+                    </div>
+                </div>
+
+                <div class="floral-input-group">
+                    <label for="cicekliSifre">Şifre</label>
+                    <div class="floral-input-wrap">
+                        <input type="password" id="cicekliSifre" class="floral-input" value="" placeholder="Şifreyi yazın..." autocomplete="off" required>
+                        <button type="button" class="floral-eye-btn" onclick="cicekliSifreGoster()" aria-label="Şifreyi Göster">👁️</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="floral-login-btn">🌹 Giriş Yap</button>
+                <div class="floral-error-msg" id="floralErrorMsg">Kullanıcı adı veya şifre hatalı, lütfen tekrar deneyin.</div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
          BOTTOM-RIGHT SPECIAL FLOATING BUTTON & HUB
          ========================================== -->
     <button type="button" class="special-hub-fab" onclick="ozelPanelAcKapat(true)" aria-label="Özel Kontrol ve Modül Merkezini Aç">
@@ -2739,6 +2961,52 @@
                 }
             );
         }
+
+        // Sol alt çiçekli özel giriş sistemi
+        function trHarfKucult(str) {
+            return (str || '')
+                .trim()
+                .replace(/İ/g, 'i')
+                .replace(/I/g, 'ı')
+                .replace(/Ş/g, 'ş')
+                .replace(/Ğ/g, 'ğ')
+                .replace(/Ü/g, 'ü')
+                .replace(/Ö/g, 'ö')
+                .replace(/Ç/g, 'ç')
+                .toLowerCase();
+        }
+
+        function cicekliGirisAcKapat(acikMi) {
+            const modal = document.getElementById('floralModalBackdrop');
+            const err = document.getElementById('floralErrorMsg');
+            modal.classList.toggle('open', acikMi);
+            if (acikMi) {
+                document.getElementById('cicekliKullanici').value = '';
+                document.getElementById('cicekliSifre').value = '';
+                err.style.display = 'none';
+                setTimeout(() => document.getElementById('cicekliKullanici').focus(), 100);
+            }
+        }
+
+        function cicekliSifreGoster() {
+            const inp = document.getElementById('cicekliSifre');
+            inp.type = inp.type === 'password' ? 'text' : 'password';
+        }
+
+        document.getElementById('floralLoginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const kAdi = trHarfKucult(document.getElementById('cicekliKullanici').value);
+            const sifre = trHarfKucult(document.getElementById('cicekliSifre').value);
+            const err = document.getElementById('floralErrorMsg');
+
+            if (kAdi === 'su' && sifre === 'aşk') {
+                err.style.display = 'none';
+                sessionStorage.setItem('bahce_anahtar', 'su|aşk');
+                window.location.href = 'bahce.html';
+            } else {
+                err.style.display = 'block';
+            }
+        });
 
         // İlk yüklemede URL hash kontrolü ve Otopark senkronizasyonu
         window.addEventListener('DOMContentLoaded', () => {
