@@ -2,146 +2,297 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Proje Detayları | Ege EHT</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Proje Detayları | TekGPS — Ege Üniversitesi EHT</title>
+    <link rel="icon" type="image/jpeg" href="tekgpslogo.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
-        /* Genel Ayarlar */
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #f4f6f9; color: #333; }
+        :root {
+            --bg-deep: #050811;
+            --bg-surface: rgba(13, 19, 33, 0.85);
+            --border-subtle: rgba(255, 255, 255, 0.09);
+            --cyan: #00f2fe;
+            --crimson: #ff2a6d;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+        }
 
-        /* Kurumsal Üst Menü */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-primary);
+            font-family: 'Inter', system-ui, sans-serif;
+            min-height: 100vh;
+            line-height: 1.7;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(0, 242, 254, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 20%, rgba(255, 42, 109, 0.07) 0%, transparent 40%);
+        }
+
         .navbar {
-            display: flex; justify-content: space-between; align-items: center;
-            background-color: #003366; padding: 10px 50px; position: fixed; 
-            width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        .logo-container { display: flex; align-items: center; gap: 15px; text-decoration: none; }
-        .logo-img { height: 60px; border-radius: 50%; background-color: white; padding: 2px; }
-        .logo-text { color: #ffffff; font-size: 20px; font-weight: bold; letter-spacing: 1px; display: flex; flex-direction: column; }
-        .logo-text span { font-size: 12px; font-weight: normal; color: #b3d4ff; }
-        .nav-links { list-style: none; display: flex; gap: 20px; }
-        .nav-links a { color: #e0e0e0; text-decoration: none; font-size: 14px; font-weight: 500; text-transform: uppercase; transition: color 0.3s ease; }
-        .nav-links a:hover { color: #ffffff; }
-
-        /* Detay Sayfası Konteyneri */
-        .detay-container {
-            max-width: 900px;
-            margin: 120px auto 50px auto; 
-            background-color: #ffffff;
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(5, 8, 17, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 14px 24px;
         }
 
-        /* Kimlik Bilgileri Alanı */
-        .proje-kimlik {
-            border-bottom: 2px solid #eee;
-            padding-bottom: 25px;
-            margin-bottom: 30px;
-        }
-
-        .kimlik-satir {
-            font-size: 1.2rem;
-            margin-bottom: 12px;
-            color: #444;
+        .nav-inner {
+            max-width: 1060px;
+            margin: 0 auto;
             display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #fff;
+            padding: 2px;
+            object-fit: cover;
+            box-shadow: 0 0 18px rgba(0, 242, 254, 0.25);
+        }
+
+        .logo-text {
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text span {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 400;
+            color: var(--cyan);
+        }
+
+        .back-btn {
+            background: rgba(0, 242, 254, 0.12);
+            color: var(--cyan);
+            border: 1px solid rgba(0, 242, 254, 0.35);
+            padding: 10px 18px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .back-btn:hover {
+            background: var(--cyan);
+            color: #041019;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+        }
+
+        .detay-container {
+            max-width: 1020px;
+            margin: 40px auto 70px;
+            padding: 0 20px;
+        }
+
+        .card-glass {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            padding: clamp(24px, 4vw, 44px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 1.4px;
+            background: rgba(0, 242, 254, 0.12);
+            color: var(--cyan);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+            margin-bottom: 26px;
+        }
+
+        .proje-kimlik {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+            padding-bottom: 28px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .kimlik-kart {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 16px 18px;
         }
 
         .kimlik-baslik {
-            font-weight: bold;
-            color: #003366;
-            width: 150px; 
-            flex-shrink: 0;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
         }
 
-        /* Proje Özeti Alanı */
+        .kimlik-deger {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
         .ozet-kutusu h2 {
-            color: #003366;
-            margin-bottom: 15px;
-            font-size: 1.8rem;
-        }
-        
-        .ozet-metni {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: #555;
-            text-align: justify;
-            margin-bottom: 40px;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--cyan);
+            margin-bottom: 14px;
+            font-size: 1.35rem;
         }
 
-        /* Butonlar Alanı */
-        .butonlar-kutusu {
-            display: flex; gap: 20px; flex-wrap: wrap; 
+        .ozet-metni {
+            font-size: 1.02rem;
+            color: #cbd5e1;
+            margin-bottom: 32px;
         }
-        
+
+        .butonlar-kutusu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
         .buyuk-buton {
-            flex: 1; 
-            min-width: 250px;
-            padding: 20px;
+            padding: 18px 24px;
             text-align: center;
             text-decoration: none;
-            color: white;
-            font-size: 1.2rem; font-weight: bold;
-            border-radius: 8px;
-            display: flex; align-items: center; justify-content: center;
-            transition: transform 0.3s, box-shadow 0.3s;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
-        .sunum-btn { background-color: #d32f2f; } 
-        .poster-btn { background-color: #1976d2; } 
+        .sunum-btn {
+            background: linear-gradient(135deg, var(--crimson), #f43f5e);
+            box-shadow: 0 10px 26px rgba(255, 42, 109, 0.35);
+        }
 
-        .buyuk-buton:hover { transform: translateY(-3px); box-shadow: 0 8px 15px rgba(0,0,0,0.2); }
-        .buton-ikon { margin-right: 12px; font-size: 1.5rem; }
+        .poster-btn {
+            background: linear-gradient(135deg, #0284c7, var(--cyan));
+            color: #03111a;
+            box-shadow: 0 10px 26px rgba(0, 242, 254, 0.3);
+        }
 
+        .buyuk-buton:hover {
+            transform: translateY(-3px);
+        }
+
+        .poster-frame {
+            text-align: center;
+            padding-top: 12px;
+        }
+
+        .poster-frame img {
+            max-width: 100%;
+            border-radius: 16px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+        }
+
+        @media (max-width: 640px) {
+            .logo-text { font-size: 0.85rem; }
+            .logo-text span { font-size: 0.7rem; }
+            .back-btn { padding: 8px 12px; font-size: 0.72rem; }
+        }
     </style>
 </head>
 <body>
 
     <nav class="navbar">
-        <a href="index.html" class="logo-container">
-            <img src="logo.jpg" alt="Ege EHT Logo" class="logo-img">
-            <div class="logo-text">EGE ÜNİVERSİTESİ<span>Elektronik Haberleşme Teknolojisi</span></div>
-        </a>
-        <ul class="nav-links">
-            <li><a href="index.html">Ana Sayfaya Dön</a></li> 
-        </ul>
+        <div class="nav-inner">
+            <a href="index.html" class="logo-container">
+                <img src="logo.jpg" alt="Ege EHT Logo" class="logo-img">
+                <div class="logo-text">
+                    EGE ÜNİVERSİTESİ
+                    <span>Elektronik Haberleşme Teknolojisi</span>
+                </div>
+            </a>
+            <a href="index.html" class="back-btn">← Ana Sayfaya Dön</a>
+        </div>
     </nav>
 
     <div class="detay-container">
-        
-        <div class="proje-kimlik">
-            <div class="kimlik-satir">
-                <div class="kimlik-baslik">Proje İsmi:</div>
-                <div>TekGPS Çoklu Araç Takip Cihazı</div>
+        <div class="card-glass">
+            <div class="eyebrow">AKADEMİK PROJE KÜNYESİ</div>
+            <h1>TekGPS Çoklu Araç Takip Sistemi</h1>
+
+            <div class="proje-kimlik">
+                <div class="kimlik-kart">
+                    <div class="kimlik-baslik">Proje İsmi</div>
+                    <div class="kimlik-deger">TekGPS Çoklu Araç Takip Cihazı</div>
+                </div>
+                <div class="kimlik-kart">
+                    <div class="kimlik-baslik">Geliştirici</div>
+                    <div class="kimlik-deger">Arda Sancaklı</div>
+                </div>
+                <div class="kimlik-kart">
+                    <div class="kimlik-baslik">Akademik Danışman</div>
+                    <div class="kimlik-deger">Dr. Öğr. Üyesi Mustafa Berkant Selek</div>
+                </div>
             </div>
-            <div class="kimlik-satir">
-                <div class="kimlik-baslik">Yapan Kişi:</div>
-                <div>A.Arda Sancaklı</div> </div>
-            <div class="kimlik-satir">
-                <div class="kimlik-baslik">Danışmanı:</div>
-                <div>Dr. Öğr. Üyesi Mustafa Berkant Selek</div>
+
+            <div class="ozet-kutusu">
+                <h2>Proje Özeti</h2>
+                <p class="ozet-metni">
+                    Bu proje, hareket halindeki araçların konum ve hız verilerini anlık olarak merkezi bir bulut sistemine iletmek amacıyla geliştirilmiştir. Cihazın donanım altyapısında STM32-F401RE / ESP8266 mikrodenetleyici mimarisi kullanılmış olup, coğrafi koordinat verilerini yüksek hassasiyetle okuyabilmek için NEO-6M GPS modülü entegre edilmiştir. Alınan telemetri verilerinin internet ortamına aktarılması SIM800L GSM/GPRS modülü üzerinden sağlanmaktadır. Sistem, toplanan verileri gerçek zamanlı olarak bulut veritabanına iletir ve kullanıcıların araçlarını <strong>tekgps.com.tr</strong> web ve mobil arayüzü üzerinden aidatsız, eş zamanlı olarak harita üzerinde takip edebilmelerine olanak tanır.
+                </p>
+            </div>
+
+            <div class="butonlar-kutusu">
+                <a href="tekgps.pptx" download class="buyuk-buton sunum-btn">
+                    <span>📊</span> PROJE SUNUMUNU İNDİR (.PPTX)
+                </a>
+                <a href="tekgpsposter.jpg" target="_blank" class="buyuk-buton poster-btn">
+                    <span>🖼️</span> PROJE POSTERİNİ AÇ
+                </a>
+            </div>
+
+            <div class="poster-frame">
+                <img src="tekgpsposter.jpg" alt="TekGPS Akademik Proje Posteri" loading="lazy">
             </div>
         </div>
-
-        <div class="ozet-kutusu">
-            <h2>Proje Özeti</h2>
-            <p class="ozet-metni">
-                Bu proje, hareket halindeki araçların konum verilerini anlık olarak merkezi bir sisteme iletmek amacıyla geliştirilmiştir. Cihazın donanım altyapısında STM32-F401RE mikrodenetleyicisi kullanılmış olup, coğrafi koordinat verilerini hassas bir şekilde okuyabilmek için NEO-6M GPS modülü entegre edilmiştir. Alınan bu verilerin internet ortamına aktarılması ise SIM800L GSM modülü üzerinden sağlanmaktadır. Sistem, cihazın topladığı bu verileri tekgps.com.tr alan adında barınan web sunucusuna iletir ve kullanıcıların araç filolarını eş zamanlı olarak harita üzerinden takip edebilmelerine olanak tanır.
-            </p>
-        </div>
-
-        <div class="butonlar-kutusu">
-            <a href="tekgps.pptx" target="_blank" class="buyuk-buton sunum-btn">
-                <span class="buton-ikon">📊</span> PROJE SUNUMU
-            </a>
-            
-            <a href="tekgpsposter.jpg" target="_blank" class="buyuk-buton poster-btn">
-                <span class="buton-ikon">🖼️</span> PROJE POSTERİ
-            </a>
-        </div>
-
     </div>
 
 </body>
 </html>
-
